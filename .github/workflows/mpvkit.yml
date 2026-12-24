@@ -8,7 +8,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: ["test/**"]
   workflow_dispatch:
     inputs:
       test_name:
@@ -51,9 +51,9 @@ jobs:
         id: decide
         env:
           GH_TOKEN: ${{ github.token }}
-          EVENT: ${{ github.event_name }}
+          EVENT: workflow_dispatch
           REF: ${{ github.ref }}
-          TEST_NAME: ${{ inputs.test_name }}
+          TEST_NAME: all1224
         run: |
           # The podspec names the version apps download, so a release starts by bumping it.
           VERSION=$(sed -n "s/^ *s\.version *= *'\([^']*\)'.*/\1/p" MPVKit.podspec)
@@ -193,9 +193,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NAME: ${{ needs.decide.outputs.name }}
           VERSION: ${{ needs.decide.outputs.version }}
-          EVENT: ${{ github.event_name }}
+          EVENT: workflow_dispatch
           REF: ${{ github.ref }}
-          TEST_NAME: ${{ inputs.test_name }}
+          TEST_NAME: all1224
           SHA256: ${{ needs.build.outputs.sha256 }}
         run: |
           # Asked again right before publishing: a run that started earlier may have published since.

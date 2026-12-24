@@ -15,7 +15,7 @@ Pod::Spec.new do |s|
   s.license          = { :type => 'LGPL-3.0-or-later', :file => 'LICENSE' }
   s.author           = { 'streamyfin' => 'https://github.com/streamyfin' }
   # Follows s.version, the version the release workflow publishes.
-  s.source           = { :http => "https://github.com/streamyfin/MPVKit/releases/download/#{s.version}/MPVKit.xcframework.zip" }
+  s.source           = { :http => "https://github.com/samuelncui/MPVKit/releases/download/#{s.version}/MPVKit.xcframework.zip" }
 
   s.ios.deployment_target  = '15.0'
   s.tvos.deployment_target = '15.0'
